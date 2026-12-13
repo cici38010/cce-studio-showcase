@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCE Studio｜60s Commercial Short-Video Production MVP</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: #262f45;
+      --text: #f3f6fc;
+      --muted: #9aa5be;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 15% 0%, #192136 0%, var(--bg) 50%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: #111;
+    }
+    .hero {
+      padding: 40px 0 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.18;
+      margin: 12px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 22px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #111; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .spec-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .spec-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .spec-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .section-title {
+      font-size: 22px;
+      margin: 36px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .plan.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .price small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    ul.checks {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: #d6deef;
+    }
+    ul.checks li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+    .case-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .case-box { grid-template-columns: 1fr; }
+    }
+    .case-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .case-panel.hidden { display: none; }
+    .preview-shell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .preview-video {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      background: #05070b;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    .beat-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .beat-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .beat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .pill-ok {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .brief-out {
+      background: #07090d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dbe4f5;
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>CCE STUDIO</span>
+        <span class="badge" data-i18n="heroBadge">60s Commercial Video Express</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button id="btn-zh" class="active" type="button" onclick="setLang('zh')">繁體中文</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill-ok" data-i18n="readyPill">Verified Pipeline · Same-Day Delivery</span>
+        <h1 data-i18n="heroTitle">把商品照片與賣點，4 小時內變成可直接上架蝦皮與 Reels 的 60 秒高轉換短片</h1>
+        <p class="lead" data-i18n="heroLead">
+          專為電商賣家、茶飲與餐飲品牌、以及海外 SaaS 創辦人設計。內建自然配音、字級對齊單行字幕、動態運鏡、品牌浮水印與五平台去 AI 腔文案包。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#brief-builder" data-i18n="ctaPrimary">立即產生急單需求單</a>
+          <a class="btn btn-secondary" href="#case-study" data-i18n="ctaSecondary">查看實測樣片數據</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong data-i18n="specCardTitle">實測成片技術規格</strong>
+          <span class="badge">pkg_37 Verified</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-val">1080×1920</div>
+            <div class="spec-lbl" data-i18n="specRes">9:16 豎屏 H.264 · 30fps</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">58.93s / 24.4MB</div>
+            <div class="spec-lbl" data-i18n="specShopee">符合蝦皮 &lt;60s / ≤30MB</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">100% Sync</div>
+            <div class="spec-lbl" data-i18n="specSub">字級對齊 · 全單行 ≤11 字</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">5 Platforms</div>
+            <div class="spec-lbl" data-i18n="specCopy">IG / Threads / FB / YT / TikTok</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-i18n="pricingTitle">透明方案與急單交付（24 小時內可交件）</h2>
+    <section class="pricing-grid">
+      <article class="card plan">
+        <div>
+          <span class="badge" data-i18n="p1Tag">客戶自備圖／實拍片</span>
+          <h3 style="margin:10px 0 4px;" data-i18n="p1Name">極速後製剪輯版</h3>
+          <div class="price">US$25 <small data-i18n="p1Local">/ 支（約 NT$800）</small></div>
+          <ul class="checks">
+            <li data-i18n="p1f1">吃客戶 6–12 張實拍照或短片段</li>
+            <li data-i18n="p1f2">自然配音＋字幕對齊＋品牌浮水印</li>
+            <li data-i18n="p1f3">蝦皮 59s 合規壓製 + 五平台文案包</li>
+            <li data-i18n="p1f4">2 小時內交付初版成片</li>
+          </ul>
+        </div>
+        <button class="btn btn-secondary" type="button" onclick="selectPlan('rapid_asset')" data-i18n="chooseBtn">選此方案填寫需求</button>
+      </article>
+
+      <article class="card plan featured">
+        <div>
+          <span class="badge" data-i18n="p2Tag">最推薦 · 全流程代製</span>
+          <h3 style="margin:10px 0 4px;" data-i18n="p2Name">全自動 AI 電影寫實短片</h3>
+          <div class="price">US$45 <small data-i18n="p2Local">/ 支（約 NT$1,450）</small></div>
+          <ul class="checks">
+            <li data-i18n="p2f1">8–11 鏡專屬視覺生成（一鏡一圖防重複）</li>
+            <li data-i18n="p2f2">Hook→痛點→轉折分鏡腳本＋台灣自然配音</li>
+            <li data-i18n="p2f3">通過 4 道品管閘門（80+ 分門檻）</li>
+            <li data-i18n="p2f4">4 小時內交付 MP4 + post_pack.md</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="selectPlan('ai_full')" data-i18n="chooseBtn">選此方案填寫需求</button>
+      </article>
+
+      <article class="card plan">
+        <div>
+          <span class="badge" data-i18n="p3Tag">測試爆款矩陣</span>
+          <h3 style="margin:10px 0 4px;" data-i18n="p3Name">3 支上線測試包</h3>
+          <div class="price">US$100 <small data-i18n="p3Local">/ 3 支（約 NT$3,200）</small></div>
+          <ul class="checks">
+            <li data-i18n="p3f1">3 個不同 Hook 切角 AB 測試短片</li>
+            <li data-i18n="p3f2">每支皆附 59s 蝦皮版與五平台文案</li>
+            <li data-i18n="p3f3">可混搭實拍素材與 AI 補鏡</li>
+            <li data-i18n="p3f4">24 小時內全數交付完畢</li>
+          </ul>
+        </div>
+        <button class="btn btn-secondary" type="button" onclick="selectPlan('bundle_3')" data-i18n="chooseBtn">選此方案填寫需求</button>
+      </article>
+    </section>
+
+    <h2 id="case-study" class="section-title" data-i18n="caseSectionTitle">雙產業實戰案例展示（台灣電商茶飲 × 歐美 B2B SaaS）</h2>
+    <div class="case-tabs" role="tablist" aria-label="Case study selector">
+      <button id="tab-tea" class="tab-btn active" type="button" onclick="selectCase('tea')" data-i18n="tabTea">案例 1：茶序所｜台灣茶飲 (pkg_37 實測)</button>
+      <button id="tab-saas" class="tab-btn" type="button" onclick="selectCase('saas')" data-i18n="tabSaas">案例 2：FlowPulse AI｜歐美 B2B SaaS 藍圖</button>
+    </div>
+
+    <section id="panel-tea" class="card case-box case-panel">
+      <div>
+        <span class="pill-ok" data-i18n="gatePass">Quality Gate: 4/4 Passed (v2.0)</span>
+        <h3 style="margin:10px 0 8px;" data-i18n="caseName">主題：同一棵茶樹變出三種茶！60 秒精華版</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="caseDesc">
+          以三峽「青心柑種」一茶三工藝為核心，針對專業破音字（「柑」gān、「著涎」zhuó xián、「揉捻」róu niǎn）進行發音鎖定，並自動通過人物／鏡頭／音訊字幕／尾韻緩衝 4 項品管檢核。
+        </p>
+        <ul class="checks">
+          <li data-i18n="c1">11 個獨立分鏡（零重複回鍋畫面），xfade 0.15s 順暢轉場</li>
+          <li data-i18n="c2">31 句單行字幕、單句最長 11 字、口播與字幕 100% 一致</li>
+          <li data-i18n="c3">蝦皮合規版本（short_shopee_59s.mp4）：58.93 秒 / 24.45 MB</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <button class="btn btn-secondary" type="button" id="applyTeaBtn" onclick="applyPreset('tea')" data-i18n="applyTeaBtn">帶入此台灣電商茶飲範例至需求單</button>
+        </div>
+      </div>
+      <div class="preview-shell">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14px;" data-i18n="previewTitle">12 秒 9:16 實機預覽切片（含台灣男聲配音）</strong>
+          <span class="badge">540×960 · ~551KB</span>
+        </div>
+        <video id="teaPreviewVideo" class="preview-video" controls playsinline preload="metadata" poster="assets/pkg_37_poster.jpg">
+          <source src="assets/pkg_37_preview.mp4" type="video/mp4" />
+        </video>
+        <div id="teaDeliverablesFallback" style="width:100%;background:var(--surface);border:1px dashed var(--border);border-radius:10px;padding:12px;">
+          <strong style="display:block;margin-bottom:6px;font-size:13px;" data-i18n="deliverableTitle">每單標準交付物清單</strong>
+          <code style="font-size:12px;color:#cbd5e1;line-height:1.7;">
+            1. short_shopee_59s.mp4 (1080×1920, &le;59s, &le;30MB)<br/>
+            2. short.mp4 (完整版 / Reels &amp; YT Shorts)<br/>
+            3. video_cover.jpg + subtitles.srt/ass<br/>
+            4. post_pack.md + quality_gate_report.json
+          </code>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-saas" class="card case-box case-panel hidden">
+      <div>
+        <span class="badge" data-i18n="saasBadge">Zero-AI-Image Cost · Local Assets Mode ($25)</span>
+        <h3 style="margin:10px 0 8px;" data-i18n="saasName">FlowPulse AI：Stop Losing Leads to 4-Hour Inbox Delays</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="saasDesc">
+          針對歐美 B2B SaaS 與 Indie Hacker 設計的 56 秒英文開發者產品短片藍圖。直接吃客戶 6 張產品畫面截圖或螢幕錄影，零額外 AI 生圖費，2 小時內產出 LinkedIn / Reels / YouTube Shorts 豎屏廣告片。
+        </p>
+        <ul class="checks">
+          <li data-i18n="s1">6 鏡標準 Hook→Pain→Turn→Proof→CTA 結構（對應 saas_demo_storyboard.json）</li>
+          <li data-i18n="s2">English (US Neutral) 自然配音 + 字級對齊英文大字字幕</li>
+          <li data-i18n="s3">適用客戶：SaaS / Chrome Extension / Shopify App / 開發者工具</li>
+        </ul>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" type="button" id="applySaasBtn" onclick="applyPreset('saas')" data-i18n="applySaasBtn">帶入此英文 SaaS 範例至需求單</button>
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;margin-bottom:6px;" data-i18n="saasStoryboardTitle">6 鏡英文 SaaS 分鏡腳本節錄（56s）</strong>
+        <div class="beat-list">
+          <div class="beat-row"><span class="beat-tag">01 Hook (5.5s)</span>"Your leads wait four hours for a reply, then book your competitor."</div>
+          <div class="beat-row"><span class="beat-tag">02 Pain (8.0s)</span>"Manual follow-ups break every Friday, costing SaaS teams thirty percent of warm demos."</div>
+          <div class="beat-row"><span class="beat-tag">03 Turn (9.0s)</span>"Meet FlowPulse: one webhook qualifies, scores, and replies in under twelve seconds."</div>
+          <div class="beat-row"><span class="beat-tag">04 Proof (12.0s)</span>"Zero extra seat licenses. Works inside Slack, HubSpot, and Stripe out of the box."</div>
+          <div class="beat-row"><span class="beat-tag">05 Spec (11.5s)</span>"Every clip renders vertical 9:16 with word-synced captions ready for LinkedIn and Reels."</div>
+          <div class="beat-row"><span class="beat-tag">06 CTA (10.0s)</span>"Send six product screenshots today and get your sixty-second launch cut tonight."</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="brief-builder" class="section-title" data-i18n="formTitle">急單需求單產生器（一鍵複製傳送）</h2>
+    <section class="card">
+      <div class="form-grid">
+        <div>
+          <label for="planSelect" data-i18n="lblPlan">選擇方案</label>
+          <select id="planSelect" onchange="renderBrief()">
+            <option value="rapid_asset">Rapid Asset Mode — US$25 (Client photos/clips)</option>
+            <option value="ai_full" selected>Full AI Visual Mode — US$45 (8–11 custom scenes)</option>
+            <option value="bundle_3">3-Video Launch Pack — US$100 (3 hooks AB test)</option>
+          </select>
+        </div>
+        <div>
+          <label for="platformSelect" data-i18n="lblPlatform">主要投放平台</label>
+          <select id="platformSelect" onchange="renderBrief()">
+            <option value="Shopee + IG Reels">Shopee (≤59s) + IG Reels</option>
+            <option value="TikTok + YouTube Shorts">TikTok + YouTube Shorts</option>
+            <option value="All 5 Platforms">All 5 Platforms (IG / Threads / FB / YT / TikTok)</option>
+          </select>
+        </div>
+        <div>
+          <label for="brandInput" data-i18n="lblBrand">品牌 / 商品名稱</label>
+          <input id="brandInput" type="text" placeholder="e.g. 茶序所｜蜜香紅茶三入組 / Your Brand" oninput="renderBrief()" />
+        </div>
+        <div>
+          <label for="voiceSelect" data-i18n="lblVoice">配音語言</label>
+          <select id="voiceSelect" onchange="renderBrief()">
+            <option value="Traditional Chinese (Taiwan Male/Female)">繁體中文（台灣口音）</option>
+            <option value="English (US Neutral)">English (US Neutral)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="hookInput" data-i18n="lblHook">核心賣點 / 希望觀眾記住的一句話</label>
+        <textarea id="hookInput" placeholder="e.g. 同一棵三峽青心柑種做出三種風味，無添加糖，冷泡熱泡都適合。" oninput="renderBrief()"></textarea>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap;">
+        <strong data-i18n="briefPreviewLbl">產生的下單摘要（可直接寄信或複製傳給窗口）</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" id="emailBtn" href="mailto:cici38010@gmail.com" data-i18n="emailBtn">一鍵寄信下單（cici38010@gmail.com）</a>
+          <button class="btn btn-secondary" type="button" onclick="copyBrief()" id="copyBtn" data-i18n="copyBtn">複製需求單</button>
+        </div>
+      </div>
+      <pre class="brief-out" id="briefOut"></pre>
+    </section>
+
+    <footer>
+      <span data-i18n="footerNote">
+        聯絡與急單下單窗口：cici38010@gmail.com ｜ 支援 Crypto（USDC）／PayPal／銀行轉帳，確認需求與收款後即刻啟動製作。頁面所有規格與數據皆為真實產線實測結果。
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      zh: {
+        heroBadge: "60 秒商業短片急單代製",
+        readyPill: "流程已實測驗證 · 當日可交付",
+        heroTitle: "把商品照片與賣點，4 小時內變成可直接上架蝦皮與 Reels 的 60 秒高轉換短片",
+        heroLead: "專為電商賣家、茶飲餐飲品牌、以及海外產品團隊打造。內建自然配音、字級對齊單行字幕、動態運鏡、品牌浮水印與五平台去 AI 腔文案包。",
+        ctaPrimary: "立即產生急單需求單",
+        ctaSecondary: "查看實測樣片數據",
+        specCardTitle: "實測成片技術規格",
+        specRes: "9:16 豎屏 H.264 · 30fps",
+        specShopee: "符合蝦皮 <60s / ≤30MB 規範",
+        specSub: "字級對齊 · 全單行 ≤11 字",
+        specCopy: "IG / Threads / FB / YT / TikTok",
+        pricingTitle: "透明方案與急單交付（24 小時內可交件）",
+        p1Tag: "客戶自備圖／實拍片",
+        p1Name: "極速後製剪輯版",
+        p1Local: "/ 支（約 NT$800）",
+        p1f1: "吃客戶 6–12 張實拍照或短片段",
+        p1f2: "自然配音＋字幕對齊＋品牌浮水印",
+        p1f3: "蝦皮 59s 合規壓製 + 五平台文案包",
+        p1f4: "2 小時內交付初版成片",
+        p2Tag: "最推薦 · 全流程代製",
+        p2Name: "全自動 AI 電影寫實短片",
+        p2Local: "/ 支（約 NT$1,450）",
+        p2f1: "8–11 鏡專屬視覺生成（一鏡一圖防重複）",
+        p2f2: "Hook→痛點→轉折分鏡腳本＋台灣自然配音",
+        p2f3: "通過 4 道品管閘門（80+ 分門檻）",
+        p2f4: "4 小時內交付 MP4 + post_pack.md",
+        p3Tag: "測試爆款矩陣",
+        p3Name: "3 支上線測試包",
+        p3Local: "/ 3 支（約 NT$3,200）",
+        p3f1: "3 個不同 Hook 切角 AB 測試短片",
+        p3f2: "每支皆附 59s 蝦皮版與五平台文案",
+        p3f3: "可混搭實拍素材與 AI 補鏡",
+        p3f4: "24 小時內全數交付完畢",
+        chooseBtn: "選此方案填寫需求",
+        caseSectionTitle: "雙產業實戰案例展示（台灣電商茶飲 × 歐美 B2B SaaS）",
+        tabTea: "案例 1：茶序所｜台灣茶飲 (pkg_37 實測)",
+        tabSaas: "案例 2：FlowPulse AI｜歐美 B2B SaaS 藍圖",
+        caseTitle: "實戰品管案例：茶序所｜涎露茶行（pkg_37）",
+        gatePass: "品質閘門：4/4 全數通過（v2.0）",
+        caseName: "主題：同一棵茶樹變出三種茶！60 秒精華版",
+        caseDesc: "以三峽「青心柑種」一茶三工藝為核心，針對專業破音字（「柑」gān、「著涎」zhuó xián、「揉捻」róu niǎn）進行發音鎖定，並自動通過人物／鏡頭／音訊字幕／尾韻緩衝 4 項品管檢核。",
+        c1: "11 個獨立分鏡（零重複回鍋畫面），xfade 0.15s 順暢轉場",
+        c2: "31 句單行字幕、單句最長 11 字、口播與字幕 100% 一致",
+        c3: "蝦皮合規版本（short_shopee_59s.mp4）：58.93 秒 / 24.45 MB",
+        previewTitle: "12 秒 9:16 實機預覽切片（含台灣男聲配音）",
+        applyTeaBtn: "帶入此台灣電商茶飲範例至需求單",
+        saasBadge: "零 AI 生圖成本 · 自備截圖模式 (US$25)",
+        saasName: "FlowPulse AI：別讓 4 小時才回覆的收件匣吃掉你的潛在客戶",
+        saasDesc: "針對歐美 B2B SaaS 與 Indie Hacker 設計的 56 秒英文產品短片藍圖。直接吃客戶 6 張產品截圖或螢幕錄影，2 小時內產出 LinkedIn / Reels / YT Shorts 豎屏廣告。",
+        s1: "6 鏡標準 Hook→Pain→Turn→Proof→CTA 結構（對應 saas_demo_storyboard.json）",
+        s2: "English (US Neutral) 自然配音 + 字級對齊英文大字字幕",
+        s3: "適用客戶：SaaS / Chrome 外掛 / Shopify App / 開發者工具",
+        applySaasBtn: "帶入此英文 SaaS 範例至需求單",
+        saasStoryboardTitle: "6 鏡英文 SaaS 分鏡腳本節錄（56s）",
+        deliverableTitle: "每單標準交付物清單",
+        formTitle: "急單需求單產生器（一鍵複製傳送）",
+        lblPlan: "選擇方案",
+        lblPlatform: "主要投放平台",
+        lblBrand: "品牌 / 商品名稱",
+        lblVoice: "配音語言",
+        lblHook: "核心賣點 / 希望觀眾記住的一句話",
+        briefPreviewLbl: "產生的下單摘要（可直接寄信或複製傳給窗口）",
+        emailBtn: "一鍵寄信下單（cici38010@gmail.com）",
+        copyBtn: "複製需求單",
+        copiedBtn: "已複製到剪貼簿 ✓",
+        footerNote: "聯絡與急單下單窗口：cici38010@gmail.com ｜ 支援 Crypto（USDC）／PayPal／銀行轉帳，確認需求與收款後即刻啟動製作。頁面所有規格與數據皆為真實產線實測結果。"
+      },
+      en: {
+        heroBadge: "60s Commercial Video Express",
+        readyPill: "Verified Pipeline · Same-Day Delivery",
+        heroTitle: "Turn Your Product Photos & Hook into a Ready-to-Publish 60s Vertical Ad in 4 Hours",
+        heroLead: "Built for e-commerce sellers, F&B brands, and indie SaaS founders. Includes natural AI voiceover, word-aligned single-line captions, motion camera pans, watermark, and a 5-platform copy pack.",
+        ctaPrimary: "Build Your Order Brief",
+        ctaSecondary: "See Verified Output Specs",
+        specCardTitle: "Verified Production Specs",
+        specRes: "9:16 Vertical H.264 · 30fps",
+        specShopee: "Meets <60s / ≤30MB Marketplace Cap",
+        specSub: "Word-Aligned · Single-Line Captions",
+        specCopy: "IG / Threads / FB / YT / TikTok",
+        pricingTitle: "Transparent Sprint Pricing (24h Turnaround)",
+        p1Tag: "Client Photos / Clips",
+        p1Name: "Rapid Asset Cut",
+        p1Local: "/ video (~NT$800)",
+        p1f1: "Uses your 6–12 product photos or raw clips",
+        p1f2: "Natural voiceover + synced captions + watermark",
+        p1f3: "≤59s compliant MP4 + 5-platform copy pack",
+        p1f4: "First cut delivered within 2 hours",
+        p2Tag: "Best Value · End-to-End",
+        p2Name: "Full AI Cinematic Short",
+        p2Local: "/ video (~NT$1,450)",
+        p2f1: "8–11 unique bespoke scenes (zero frame reuse)",
+        p2f2: "Hook-to-CTA storyboard + natural voiceover",
+        p2f3: "Passes 4-stage Quality Gate (80+ threshold)",
+        p2f4: "MP4 + post_pack.md delivered in 4 hours",
+        p3Tag: "AB Hook Testing",
+        p3Name: "3-Video Launch Bundle",
+        p3Local: "/ 3 videos (~NT$3,200)",
+        p3f1: "3 distinct hook angles for fast ad testing",
+        p3f2: "Each includes ≤59s cut + 5-platform copy",
+        p3f3: "Mix real product photos and AI scenes",
+        p3f4: "All 3 videos delivered within 24 hours",
+        chooseBtn: "Select Plan",
+        caseSectionTitle: "Dual Industry Case Studies (Taiwan E-Commerce × US B2B SaaS)",
+        tabTea: "Case 1: Tea Sequence Lab (pkg_37 Verified)",
+        tabSaas: "Case 2: FlowPulse AI (B2B SaaS Blueprint)",
+        caseTitle: "Verified Case Study: Tea Sequence Lab (pkg_37)",
+        gatePass: "Quality Gate: 4/4 Passed (v2.0)",
+        caseName: "Topic: One Tea Cultivar, Three Craft Processes (60s Cut)",
+        caseDesc: "Built for a Taiwan specialty tea brand with strict pronunciation locking and automated 4-stage quality verification covering scene uniqueness, subtitle alignment, and clean ending tail buffer.",
+        c1: "11 unique storyboard scenes (zero duplicates) with 0.15s xfade transitions",
+        c2: "31 single-line captions (max 11 chars), 100% script-to-subtitle match",
+        c3: "Marketplace-ready cut (short_shopee_59s.mp4): 58.93s / 24.45 MB",
+        previewTitle: "12s 9:16 Live Preview Clip (with Natural Voiceover)",
+        applyTeaBtn: "Load This Tea Brand Preset into Brief",
+        saasBadge: "Zero-AI-Image Cost · Local Assets Mode (US$25)",
+        saasName: "FlowPulse AI: Stop Losing Leads to 4-Hour Inbox Delays",
+        saasDesc: "A 56-second English vertical ad blueprint built for B2B SaaS founders and Indie Hackers. Uses 6 product screenshots or screen captures with zero AI image generation cost.",
+        s1: "6-scene Hook→Pain→Turn→Proof→CTA script (backed by saas_demo_storyboard.json)",
+        s2: "English (US Neutral) voiceover + word-aligned high-contrast captions",
+        s3: "Ideal for SaaS, Chrome extensions, Shopify apps, and dev tools",
+        applySaasBtn: "Load This SaaS Preset into Brief",
+        saasStoryboardTitle: "6-Scene English SaaS Storyboard Excerpt (56s)",
+        deliverableTitle: "Standard Deliverables Per Order",
+        formTitle: "Instant Order Brief Builder",
+        lblPlan: "Package",
+        lblPlatform: "Primary Platforms",
+        lblBrand: "Brand / Product Name",
+        lblVoice: "Voiceover Language",
+        lblHook: "Core Value Prop / Key Message",
+        briefPreviewLbl: "Generated Brief (Email directly or copy to send)",
+        emailBtn: "Email Order Brief (cici38010@gmail.com)",
+        copyBtn: "Copy Brief",
+        copiedBtn: "Copied ✓",
+        footerNote: "Direct Order & Inquiries: cici38010@gmail.com | Accepts USDC (Crypto), PayPal & Bank Transfer. Production starts upon brief & payment confirmation. All specs shown are verified from real pipeline outputs."
+      }
+    };
+
+    let currentLang = "zh";
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+      renderBrief();
+    }
+
+    function selectCase(caseId) {
+      const isTea = caseId === "tea";
+      document.getElementById("tab-tea").classList.toggle("active", isTea);
+      document.getElementById("tab-saas").classList.toggle("active", !isTea);
+      document.getElementById("panel-tea").classList.toggle("hidden", !isTea);
+      document.getElementById("panel-saas").classList.toggle("hidden", isTea);
+    }
+
+    function applyPreset(presetId) {
+      if (presetId === "saas") {
+        document.getElementById("planSelect").value = "rapid_asset";
+        document.getElementById("platformSelect").value = "All 5 Platforms";
+        document.getElementById("brandInput").value = "FlowPulse AI (B2B SaaS)";
+        document.getElementById("voiceSelect").value = "English (US Neutral)";
+        document.getElementById("hookInput").value =
+          "One webhook qualifies, scores, and replies to inbound leads in under 12 seconds inside Slack & HubSpot.";
+      } else {
+        document.getElementById("planSelect").value = "ai_full";
+        document.getElementById("platformSelect").value = "Shopee + IG Reels";
+        document.getElementById("brandInput").value = "茶序所｜蜜香紅茶三入組";
+        document.getElementById("voiceSelect").value = "Traditional Chinese (Taiwan Male/Female)";
+        document.getElementById("hookInput").value =
+          "同一棵三峽青心柑種做出三種風味，無添加糖，冷泡熱泡都適合。";
+      }
+      renderBrief();
+      document.getElementById("brief-builder").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectPlan(planId) {
+      document.getElementById("planSelect").value = planId;
+      renderBrief();
+      document.getElementById("brief-builder").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderBrief() {
+      const planMap = {
+        rapid_asset: "Rapid Asset Mode (US$25 / ~NT$800, 2h turnaround)",
+        ai_full: "Full AI Visual Mode (US$45 / ~NT$1,450, 4h turnaround)",
+        bundle_3: "3-Video Launch Pack (US$100 / ~NT$3,200, 24h turnaround)"
+      };
+      const plan = planMap[document.getElementById("planSelect").value];
+      const platform = document.getElementById("platformSelect").value;
+      const brand = document.getElementById("brandInput").value.trim() || "[Brand / Product Name]";
+      const voice = document.getElementById("voiceSelect").value;
+      const hook = document.getElementById("hookInput").value.trim() || "[Key selling points & target audience]";
+
+      const text = [
+        "=== CCE STUDIO 60s SHORT-VIDEO BRIEF ===",
+        `Package: ${plan}`,
+        `Target Platform: ${platform}`,
+        `Brand / Product: ${brand}`,
+        `Voiceover: ${voice}`,
+        `Core Message: ${hook}`,
+        "Deliverables: 1080x1920 MP4 (<=59s, <=30MB), cover JPG, SRT/ASS subtitles, 5-platform post_pack.md",
+        "Contact: cici38010@gmail.com (Accepts USDC / PayPal / Bank Transfer)"
+      ].join("\n");
+      document.getElementById("briefOut").textContent = text;
+      const emailEl = document.getElementById("emailBtn");
+      if (emailEl) {
+        const subj = encodeURIComponent(`[CCE Studio Order] ${brand}`);
+        const body = encodeURIComponent(text);
+        emailEl.href = `mailto:cici38010@gmail.com?subject=${subj}&body=${body}`;
+      }
+    }
+
+    async function copyBrief() {
+      const text = document.getElementById("briefOut").textContent;
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = I18N[currentLang].copiedBtn;
+        setTimeout(() => { btn.textContent = I18N[currentLang].copyBtn; }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("briefOut"));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+
+    const previewVideo = document.getElementById("teaPreviewVideo");
+    if (previewVideo) {
+      previewVideo.addEventListener("error", () => {
+        previewVideo.style.display = "none";
+      }, true);
+    }
+
+    setLang("zh");
+  </script>
+</body>
+</html>
