@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CCE Studio｜60s Commercial Short-Video Production Express (Shopee / Reels / TikTok)</title>
-  <meta name="description" content="Turn your product photos & key hook into a ready-to-publish 60s 9:16 vertical ad in 4 hours. Natural AI voiceover, word-aligned single-line captions, brand watermark & 5-platform copy pack from US$25." />
+  <title>CCE Studio｜60s Short-Video Production (Shopee / Reels)</title>
+  <meta name="description" content="Turn product photos into a 60s 9:16 vertical ad in 4h. Natural AI voiceover, synced single-line captions, watermark &amp; 5-platform copy from US$25." />
   <link rel="canonical" href="https://cici38010.github.io/cce-studio-showcase/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cici38010.github.io/cce-studio-showcase/" />
@@ -26,7 +26,12 @@
     "provider": {
       "@type": "Organization",
       "name": "CCE Studio",
-      "email": "cici38010@gmail.com"
+      "url": "https://cici38010.github.io/cce-studio-showcase/",
+      "email": "cici38010@gmail.com",
+      "sameAs": [
+        "https://apify.com/cce_studio",
+        "https://www.fiverr.com/danels903"
+      ]
     },
     "offers": [
       { "@type": "Offer", "name": "Rapid Asset Cut", "price": "25", "priceCurrency": "USD" },
@@ -154,6 +159,21 @@
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--accent); color: #111; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-escrow { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); font-size: 13px; padding: 9px 14px; }
+    .trust-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      align-items: center;
+    }
+    .apify-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .apify-link:hover { color: var(--text); }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -382,6 +402,11 @@
           <a class="btn btn-primary" href="#brief-builder" data-i18n="ctaPrimary">立即產生急單需求單</a>
           <a class="btn btn-secondary" href="#case-study" data-i18n="ctaSecondary">查看實測樣片數據</a>
         </div>
+        <div class="trust-links" aria-label="Fiverr Escrow and Apify Store Links">
+          <a class="btn btn-escrow" id="fiverrGig2Btn" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig2">Fiverr 託管：爆款結構短影音（US$35 起）</a>
+          <a class="btn btn-escrow" id="fiverrGig1Btn" href="https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig1">Fiverr 託管：LINE AI 自動回覆（US$120 起）</a>
+          <a class="apify-link" id="apifyStoreLink" href="https://apify.com/cce_studio" target="_blank" rel="noopener noreferrer" data-i18n="apifyStoreLink">Apify Store：5 支網站與電商健檢工具（cce_studio）↗</a>
+        </div>
       </div>
 
       <div class="card">
@@ -575,9 +600,14 @@
     </section>
 
     <footer>
-      <span data-i18n="footerNote">
+      <div data-i18n="footerNote">
         聯絡與急單下單窗口：cici38010@gmail.com ｜ 支援 Crypto（USDC）／PayPal／銀行轉帳，確認需求與收款後即刻啟動製作。頁面所有規格與數據皆為真實產線實測結果。
-      </span>
+      </div>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;">
+        <a class="apify-link" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer">Fiverr Short-Video Gig</a>
+        <a class="apify-link" href="https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account" target="_blank" rel="noopener noreferrer">Fiverr LINE AI Gig</a>
+        <a class="apify-link" href="https://apify.com/cce_studio" target="_blank" rel="noopener noreferrer">Apify Store (cce_studio)</a>
+      </div>
     </footer>
   </div>
 
@@ -590,6 +620,9 @@
         heroLead: "專為電商賣家、茶飲餐飲品牌、以及海外產品團隊打造。內建自然配音、字級對齊單行字幕、動態運鏡、品牌浮水印與五平台去 AI 腔文案包。",
         ctaPrimary: "立即產生急單需求單",
         ctaSecondary: "查看實測樣片數據",
+        fiverrGig2: "Fiverr 託管：爆款結構短影音（US$35 起）",
+        fiverrGig1: "Fiverr 託管：LINE AI 自動回覆（US$120 起）",
+        apifyStoreLink: "Apify Store：5 支網站與電商健檢工具（cce_studio）↗",
         specCardTitle: "實測成片技術規格",
         specRes: "9:16 豎屏 H.264 · 30fps",
         specShopee: "符合蝦皮 <60s / ≤30MB 規範",
@@ -658,6 +691,9 @@
         heroLead: "Built for e-commerce sellers, F&B brands, and indie SaaS founders. Includes natural AI voiceover, word-aligned single-line captions, motion camera pans, watermark, and a 5-platform copy pack.",
         ctaPrimary: "Build Your Order Brief",
         ctaSecondary: "See Verified Output Specs",
+        fiverrGig2: "Fiverr Escrow: 60s Short Video ($35+)",
+        fiverrGig1: "Fiverr Escrow: LINE AI Auto-Reply ($120+)",
+        apifyStoreLink: "Apify Store: 5 Web Intel Actors (cce_studio) ↗",
         specCardTitle: "Verified Production Specs",
         specRes: "9:16 Vertical H.264 · 30fps",
         specShopee: "Meets <60s / ≤30MB Marketplace Cap",
