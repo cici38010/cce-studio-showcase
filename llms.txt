@@ -1,0 +1,16 @@
+# CCE Studio — 60s Commercial Short-Video Production
+
+> Turn product photos and key selling points into 1080x1920 vertical ads compliant with Shopee (<60s), Instagram Reels, TikTok, and YouTube Shorts within 4 hours, starting at US$25.
+
+## Core Services
+- **Short-Video Production (From US$25–$35)**: 1080x1920 MP4 (<=59s), natural voiceover, word-aligned captions, watermark, cover JPG, and 5-platform copy pack.
+- **LINE Official Account AI Auto-Reply Setup (From US$120)**: Automated 24/7 customer service workflow integration.
+
+## Verified Channels & APIs
+- [Official Showcase & Brief Generator](https://cici38010.github.io/cce-studio-showcase/)
+- [Fiverr Gig — 60s Short Videos (Escrow)](https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles)
+- [Fiverr Gig — LINE AI Auto-Reply (Escrow)](https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account)
+- [Gumroad — Self-Hosted Web Intel Automation Kit (US$19)](https://cicimoon3.gumroad.com/l/web-intel-kit)
+- [Cloudflare Worker — 5-in-1 Web Intel Edge API](https://cce-web-intel-api.cici38010.workers.dev/)
+- [Apify Store — CCE Studio Web Intelligence Actors](https://apify.com/cce_studio)
+- [Contact Email](mailto:cici38010@gmail.com)
