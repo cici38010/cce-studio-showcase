@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CCE Studio｜60s Short-Video Production (Shopee / Reels)</title>
-  <meta name="description" content="Turn product photos into a 60s 9:16 vertical ad in 4h. Natural AI voiceover, synced single-line captions, watermark &amp; 5-platform copy from US$25." />
+  <title>CCE Studio｜59 秒商業短影音代製（蝦皮 / Reels / Shorts）</title>
+  <meta name="description" content="把商品照片與賣點做成可直接上架蝦皮、IG Reels 與 YouTube Shorts 的 59 秒直式短片，含自然配音、對齊字幕、封面圖與五平台文案。" />
   <link rel="canonical" href="https://cici38010.github.io/cce-studio-showcase/" />
   <link rel="alternate" type="text/markdown" href="https://cici38010.github.io/cce-studio-showcase/llms.txt" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://cici38010.github.io/cce-studio-showcase/sitemap.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cici38010.github.io/cce-studio-showcase/" />
-  <meta property="og:title" content="CCE Studio｜60s Commercial Short-Video Production in 4 Hours (From US$25)" />
-  <meta property="og:description" content="1080x1920 vertical ads compliant with Shopee (<60s), IG Reels, TikTok & YouTube Shorts. Includes voiceover, word-aligned captions & 5-platform copy." />
-  <meta property="og:image" content="https://cici38010.github.io/cce-studio-showcase/assets/pkg_37_poster.jpg" />
+  <meta property="og:title" content="CCE Studio｜59 秒商業短影音代製（電商賣家 × 海外品牌）" />
+  <meta property="og:description" content="給我們商品照與賣點，交付能直接上架的 9:16 直式成片、自然配音、對齊字幕、封面圖與五平台文案。" />
+  <meta property="og:image" content="https://cici38010.github.io/cce-studio-showcase/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CCE Studio｜60s Commercial Short-Video Express (From US$25)" />
-  <meta name="twitter:description" content="Ready-to-publish 9:16 product videos in 4 hours with voiceover, synced captions & 5-platform copy." />
-  <meta name="twitter:image" content="https://cici38010.github.io/cce-studio-showcase/assets/pkg_37_poster.jpg" />
+  <meta name="twitter:title" content="CCE Studio｜59 秒商業短影音代製" />
+  <meta name="twitter:description" content="專為電商賣家與品牌主打造的 59 秒直式商業短片，含配音、對齊字幕、封面圖與五平台文案。" />
+  <meta name="twitter:image" content="https://cici38010.github.io/cce-studio-showcase/assets/og-cover.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "CCE Studio 60s Commercial Short-Video Production",
+    "name": "CCE Studio 59s Commercial Short-Video Production",
     "url": "https://cici38010.github.io/cce-studio-showcase/",
-    "image": "https://cici38010.github.io/cce-studio-showcase/assets/pkg_37_poster.jpg",
-    "description": "Fast 4-hour turnaround 1080x1920 vertical commercial short-video production with AI voiceover, synced captions, brand watermark and 5-platform copy pack.",
+    "image": "https://cici38010.github.io/cce-studio-showcase/assets/og-cover.jpg",
+    "description": "Done-for-you 9:16 vertical commercial short-video production with natural voiceover, aligned captions, cover image, and 5-platform publishing copy.",
     "provider": {
       "@type": "Organization",
       "name": "CCE Studio",
       "url": "https://cici38010.github.io/cce-studio-showcase/",
       "email": "cici38010@gmail.com",
       "sameAs": [
+        "https://kivonela.vercel.app/",
         "https://apify.com/cce_studio",
         "https://www.fiverr.com/danels903",
         "https://cicimoon3.gumroad.com/l/web-intel-kit"
@@ -379,6 +382,42 @@
       color: var(--muted);
       font-size: 13px;
     }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 760px) { .split-grid { grid-template-columns: 1fr; } }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "▾"; color: var(--muted); font-size: 13px; }
+    .faq-item[open] summary::after { transform: rotate(180deg); }
+    .faq-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
   </style>
 </head>
 <body>
@@ -396,46 +435,56 @@
 
     <section class="hero">
       <div>
-        <span class="pill-ok" data-i18n="readyPill">Verified Pipeline · Same-Day Delivery</span>
-        <h1 data-i18n="heroTitle">把商品照片與賣點，4 小時內變成可直接上架蝦皮與 Reels 的 60 秒高轉換短片</h1>
+        <span class="pill-ok" data-i18n="readyPill">商業短影音代製 · 支援繁中與英文</span>
+        <h1 data-i18n="heroTitle">把商品照片與賣點，變成可直接上架蝦皮與 Reels 的 59 秒商業短片</h1>
         <p class="lead" data-i18n="heroLead">
-          專為電商賣家、茶飲與餐飲品牌、以及海外 SaaS 創辦人設計。內建自然配音、字級對齊單行字幕、動態運鏡、品牌浮水印與五平台去 AI 腔文案包。
+          專為沒時間剪片的電商賣家、餐飲品牌與海外產品團隊設計。提供商品照片或賣點，我們一次交付自然口語配音、清晰字幕、封面圖與五平台發佈文案。
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#brief-builder" data-i18n="ctaPrimary">立即產生急單需求單</a>
-          <a class="btn btn-secondary" href="#case-study" data-i18n="ctaSecondary">查看實測樣片數據</a>
+          <a class="btn btn-primary" href="#brief-builder" data-i18n="ctaPrimary">免費填寫需求單估價</a>
+          <a class="btn btn-secondary" href="#case-study" data-i18n="ctaSecondary">看更多成品案例</a>
         </div>
-        <div class="trust-links" aria-label="Fiverr Escrow and Apify Store Links">
-          <a class="btn btn-escrow" id="fiverrGig2Btn" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig2">Fiverr 託管：爆款結構短影音（US$35 起）</a>
-          <a class="btn btn-escrow" id="fiverrGig1Btn" href="https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig1">Fiverr 託管：LINE AI 自動回覆（US$120 起）</a>
-          <a class="apify-link" id="apifyStoreLink" href="https://apify.com/cce_studio" target="_blank" rel="noopener noreferrer" data-i18n="apifyStoreLink">Apify Store：5 支網站與電商健檢工具（cce_studio）↗</a>
-          <a class="apify-link" id="gumroadKitLink" href="https://cicimoon3.gumroad.com/l/web-intel-kit" target="_blank" rel="noopener noreferrer" data-i18n="gumroadKitLink">Gumroad：自架網站情報＋n8n 自動化工具包（US$19 買斷）↗</a>
+        <div class="trust-links" aria-label="Fiverr Escrow and Partner Links">
+          <a class="btn btn-escrow" id="fiverrGig2Btn" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig2">Fiverr 第三方擔保下單：短影音代製（US$35 起）</a>
+          <a class="btn btn-escrow" id="fiverrGig1Btn" href="https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account" target="_blank" rel="noopener noreferrer" data-i18n="fiverrGig1">Fiverr 第三方擔保下單：LINE AI 自動回覆（US$120 起）</a>
+          <a class="apify-link" id="kivonelaLink" href="https://kivonela.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="kivonelaLink">想自己動手做短片？前往 KIVONELA 奇沃拉 3 步自助平台 ↗</a>
+          <a class="apify-link" id="gumroadKitLink" href="https://cicimoon3.gumroad.com/l/web-intel-kit" target="_blank" rel="noopener noreferrer" data-i18n="gumroadKitLink">開發者專區：自架網站情報＋n8n 自動化工具包（US$19）↗</a>
         </div>
       </div>
 
+      <div class="card preview-shell" style="padding:16px;">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+          <strong data-i18n="specCardTitle">實際成品預覽（靜音自動播放，點擊開啟聲音）</strong>
+          <span class="badge" data-i18n="heroClipBadge">9:16 實拍成品</span>
+        </div>
+        <video id="heroPreviewVideo" class="preview-video" autoplay muted loop playsinline controls poster="assets/pkg_37_poster.jpg">
+          <source src="assets/pkg_37_preview.mp4" type="video/mp4" />
+        </video>
+        <div class="spec-grid" style="width:100%;margin-top:8px;">
+          <div class="spec-item">
+            <div class="spec-val">59 秒內</div>
+            <div class="spec-lbl" data-i18n="specShopee">可直接上架蝦皮、Reels 與 Shorts</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">五平台文案</div>
+            <div class="spec-lbl" data-i18n="specCopy">IG / Threads / FB / YT / TikTok 一次附齊</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-grid" aria-label="Customer Track Selection">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong data-i18n="specCardTitle">實測成片技術規格</strong>
-          <span class="badge">pkg_37 Verified</span>
-        </div>
-        <div class="spec-grid">
-          <div class="spec-item">
-            <div class="spec-val">1080×1920</div>
-            <div class="spec-lbl" data-i18n="specRes">9:16 豎屏 H.264 · 30fps</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-val">58.93s / 24.4MB</div>
-            <div class="spec-lbl" data-i18n="specShopee">符合蝦皮 &lt;60s / ≤30MB</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-val">100% Sync</div>
-            <div class="spec-lbl" data-i18n="specSub">字級對齊 · 全單行 ≤11 字</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-val">5 Platforms</div>
-            <div class="spec-lbl" data-i18n="specCopy">IG / Threads / FB / YT / TikTok</div>
-          </div>
-        </div>
+        <span class="badge" data-i18n="twTrackTag">台灣品牌・蝦皮賣家</span>
+        <h3 style="margin:10px 0 6px;" data-i18n="twTrackTitle">繁體中文自然配音 × 蝦皮 59 秒直式帶貨片</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="twTrackDesc">適合茶飲、餐飲、美妝與電商賣家。只要給商品照片或實拍短片，幫你整理好賣點腳本、台灣口音配音與五平台發佈貼文。</p>
+        <a class="btn btn-secondary" href="#brief-builder" onclick="applyPreset('tea')" data-i18n="twTrackCta">套用台灣電商範例填單 →</a>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="intlTrackTag">海外品牌・SaaS 團隊</span>
+        <h3 style="margin:10px 0 6px;" data-i18n="intlTrackTitle">English Product Explainer × Fiverr Escrow</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="intlTrackDesc">Send 6 product screenshots or screen captures and get a crisp 9:16 English video for LinkedIn, Reels, and YouTube Shorts with Fiverr buyer protection.</p>
+        <a class="btn btn-secondary" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer" data-i18n="intlTrackCta">Order via Fiverr Escrow ↗</a>
       </div>
     </section>
 
@@ -464,8 +513,8 @@
           <ul class="checks">
             <li data-i18n="p2f1">8–11 鏡專屬視覺生成（一鏡一圖防重複）</li>
             <li data-i18n="p2f2">Hook→痛點→轉折分鏡腳本＋台灣自然配音</li>
-            <li data-i18n="p2f3">通過 4 道品管閘門（80+ 分門檻）</li>
-            <li data-i18n="p2f4">4 小時內交付 MP4 + post_pack.md</li>
+            <li data-i18n="p2f3">交付前人工核對畫面、配音與字幕節奏</li>
+            <li data-i18n="p2f4">交付 9:16 成品影片＋封面圖＋五平台文案</li>
           </ul>
         </div>
         <button class="btn btn-primary" type="button" onclick="selectPlan('ai_full')" data-i18n="chooseBtn">選此方案填寫需求</button>
@@ -487,59 +536,59 @@
       </article>
     </section>
 
-    <h2 id="case-study" class="section-title" data-i18n="caseSectionTitle">雙產業實戰案例展示（台灣電商茶飲 × 歐美 B2B SaaS）</h2>
+    <h2 id="case-study" class="section-title" data-i18n="caseSectionTitle">雙產業成品範例展示（台灣電商茶飲 × 歐美 B2B 軟體）</h2>
     <div class="case-tabs" role="tablist" aria-label="Case study selector">
-      <button id="tab-tea" class="tab-btn active" type="button" onclick="selectCase('tea')" data-i18n="tabTea">案例 1：茶序所｜台灣茶飲 (pkg_37 實測)</button>
-      <button id="tab-saas" class="tab-btn" type="button" onclick="selectCase('saas')" data-i18n="tabSaas">案例 2：FlowPulse AI｜歐美 B2B SaaS 藍圖</button>
+      <button id="tab-tea" class="tab-btn active" type="button" onclick="selectCase('tea')" data-i18n="tabTea">範例 1：茶序所｜台灣茶飲實拍成片</button>
+      <button id="tab-saas" class="tab-btn" type="button" onclick="selectCase('saas')" data-i18n="tabSaas">範例 2：FlowPulse AI｜海外軟體英文腳本</button>
     </div>
 
     <section id="panel-tea" class="card case-box case-panel">
       <div>
-        <span class="pill-ok" data-i18n="gatePass">Quality Gate: 4/4 Passed (v2.0)</span>
-        <h3 style="margin:10px 0 8px;" data-i18n="caseName">主題：同一棵茶樹變出三種茶！60 秒精華版</h3>
+        <span class="pill-ok" data-i18n="gatePass">台灣茶飲品牌實際成品</span>
+        <h3 style="margin:10px 0 8px;" data-i18n="caseName">主題：同一棵茶樹變出三種茶！59 秒精華版</h3>
         <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="caseDesc">
-          以三峽「青心柑種」一茶三工藝為核心，針對專業破音字（「柑」gān、「著涎」zhuó xián、「揉捻」róu niǎn）進行發音鎖定，並自動通過人物／鏡頭／音訊字幕／尾韻緩衝 4 項品管檢核。
+          以三峽「青心柑種」一茶三工藝為主題，針對茶葉專有名詞校正台灣自然口音讀法，畫面節奏明快、字幕大而好讀，適合直接放上蝦皮商品頁與社群短影音。
         </p>
         <ul class="checks">
-          <li data-i18n="c1">11 個獨立分鏡（零重複回鍋畫面），xfade 0.15s 順暢轉場</li>
-          <li data-i18n="c2">31 句單行字幕、單句最長 11 字、口播與字幕 100% 一致</li>
-          <li data-i18n="c3">蝦皮合規版本（short_shopee_59s.mp4）：58.93 秒 / 24.45 MB</li>
+          <li data-i18n="c1">11 個獨立故事鏡頭，轉場自然不重複</li>
+          <li data-i18n="c2">全單行清晰大字字幕，手機直看一眼讀懂</li>
+          <li data-i18n="c3">壓縮於 59 秒內、檔案小於 25MB，可直接上架蝦皮與 Reels</li>
         </ul>
         <div style="margin-top:14px;">
-          <button class="btn btn-secondary" type="button" id="applyTeaBtn" onclick="applyPreset('tea')" data-i18n="applyTeaBtn">帶入此台灣電商茶飲範例至需求單</button>
+          <button class="btn btn-secondary" type="button" id="applyTeaBtn" onclick="applyPreset('tea')" data-i18n="applyTeaBtn">套用此茶飲範例填寫需求單</button>
         </div>
       </div>
       <div class="preview-shell">
         <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:14px;" data-i18n="previewTitle">12 秒 9:16 實機預覽切片（含台灣男聲配音）</strong>
-          <span class="badge">540×960 · ~551KB</span>
+          <strong style="font-size:14px;" data-i18n="previewTitle">12 秒直式成片節錄（含台灣男聲配音）</strong>
+          <span class="badge">9:16 實機成片</span>
         </div>
         <video id="teaPreviewVideo" class="preview-video" controls playsinline preload="metadata" poster="assets/pkg_37_poster.jpg">
           <source src="assets/pkg_37_preview.mp4" type="video/mp4" />
         </video>
         <div id="teaDeliverablesFallback" style="width:100%;background:var(--surface);border:1px dashed var(--border);border-radius:10px;padding:12px;">
-          <strong style="display:block;margin-bottom:6px;font-size:13px;" data-i18n="deliverableTitle">每單標準交付物清單</strong>
-          <code style="font-size:12px;color:#cbd5e1;line-height:1.7;">
-            1. short_shopee_59s.mp4 (1080×1920, &le;59s, &le;30MB)<br/>
-            2. short.mp4 (完整版 / Reels &amp; YT Shorts)<br/>
-            3. video_cover.jpg + subtitles.srt/ass<br/>
-            4. post_pack.md + quality_gate_report.json
-          </code>
+          <strong style="display:block;margin-bottom:6px;font-size:13px;" data-i18n="deliverableTitle">每單標準交付內容</strong>
+          <div style="font-size:13px;color:#cbd5e1;line-height:1.75;" data-i18n="deliverableItems">
+            1. 59 秒蝦皮專用直式成片（1080×1920）<br/>
+            2. IG Reels / YouTube Shorts 完整高畫質成片<br/>
+            3. 精選直式封面圖＋對齊字幕檔<br/>
+            4. 五平台發佈貼文與標籤建議（可直接複製貼上）
+          </div>
         </div>
       </div>
     </section>
 
     <section id="panel-saas" class="card case-box case-panel hidden">
       <div>
-        <span class="badge" data-i18n="saasBadge">Zero-AI-Image Cost · Local Assets Mode ($25)</span>
+        <span class="badge" data-i18n="saasBadge">自備截圖即可製作 · US$25 起</span>
         <h3 style="margin:10px 0 8px;" data-i18n="saasName">FlowPulse AI：Stop Losing Leads to 4-Hour Inbox Delays</h3>
         <p style="color:var(--muted);font-size:14px;margin:0 0 12px;" data-i18n="saasDesc">
-          針對歐美 B2B SaaS 與 Indie Hacker 設計的 56 秒英文開發者產品短片藍圖。直接吃客戶 6 張產品畫面截圖或螢幕錄影，零額外 AI 生圖費，2 小時內產出 LinkedIn / Reels / YouTube Shorts 豎屏廣告片。
+          針對歐美軟體與數位工具設計的 56 秒英文產品介紹片。直接使用你的 6 張產品畫面截圖或螢幕錄影，無須另外拍片，快速產出 LinkedIn / Reels / YouTube Shorts 直式影片。
         </p>
         <ul class="checks">
-          <li data-i18n="s1">6 鏡標準 Hook→Pain→Turn→Proof→CTA 結構（對應 saas_demo_storyboard.json）</li>
-          <li data-i18n="s2">English (US Neutral) 自然配音 + 字級對齊英文大字字幕</li>
-          <li data-i18n="s3">適用客戶：SaaS / Chrome Extension / Shopify App / 開發者工具</li>
+          <li data-i18n="s1">6 鏡完整故事結構：開場吸睛 → 痛點 → 解法 → 證明 → 行動呼籲</li>
+          <li data-i18n="s2">美式自然英文配音＋高對比大字字幕</li>
+          <li data-i18n="s3">適合 SaaS 軟體、瀏覽器外掛、Shopify App 與數位工具團隊</li>
         </ul>
         <div style="margin-top:14px;">
           <button class="btn btn-primary" type="button" id="applySaasBtn" onclick="applyPreset('saas')" data-i18n="applySaasBtn">帶入此英文 SaaS 範例至需求單</button>
@@ -603,11 +652,32 @@
       <pre class="brief-out" id="briefOut"></pre>
     </section>
 
+    <h2 class="section-title" data-i18n="faqTitle">常見問題（FAQ）</h2>
+    <section class="faq-list" aria-label="Frequently Asked Questions">
+      <details class="faq-item">
+        <summary data-i18n="faq1Q">我需要準備什麼素材才能開始？</summary>
+        <p data-i18n="faq1A">只要提供 6–12 張清晰商品照片（或手機實拍短片）加上 2–3 個最想強調的賣點即可。如果手邊照片不夠，也可以選擇全流程方案由我們補足視覺畫面。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq2Q">下單與製作流程是什麼？</summary>
+        <p data-i18n="faq2A">1) 在上方填寫需求單並寄信或透過 Fiverr 下單 → 2) 確認素材、報價與收款方式 → 3) 開始製作並交付直式成片、封面圖與五平台文案。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq3Q">支援哪些語言與平台尺寸？</summary>
+        <p data-i18n="faq3A">支援繁體中文（台灣口音）與美式自然英文配音；成片為 1080×1920 直式滿版，並可壓在 59 秒內方便直接上架蝦皮、IG Reels、TikTok 與 YouTube Shorts。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq4Q">如果我想自己動手生成短影音呢？</summary>
+        <p data-i18n="faq4A">歡迎直接使用我們的自助工具「KIVONELA 奇沃拉」（頁面底部有連結），3 步就能自己輸入主題、挑風格並產出短片與貼文。</p>
+      </details>
+    </section>
+
     <footer>
       <div data-i18n="footerNote">
-        聯絡與急單下單窗口：cici38010@gmail.com ｜ 支援 Crypto（USDC）／PayPal／銀行轉帳，確認需求與收款後即刻啟動製作。頁面所有規格與數據皆為真實產線實測結果。
+        聯絡與下單信箱：cici38010@gmail.com ｜ 亦支援 Fiverr 第三方平台擔保交易；確認需求與收款細節後啟動製作。
       </div>
       <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;">
+        <a class="apify-link" href="https://kivonela.vercel.app/" target="_blank" rel="noopener noreferrer">KIVONELA 奇沃拉（自助 3 步做短片）↗</a>
         <a class="apify-link" href="https://www.fiverr.com/danels903/create-viral-structure-short-videos-with-script-voiceover-and-subtitles" target="_blank" rel="noopener noreferrer">Fiverr Short-Video Gig</a>
         <a class="apify-link" href="https://www.fiverr.com/danels903/set-up-ai-auto-reply-customer-service-for-your-line-official-account" target="_blank" rel="noopener noreferrer">Fiverr LINE AI Gig</a>
         <a class="apify-link" href="https://apify.com/cce_studio" target="_blank" rel="noopener noreferrer">Apify Store (cce_studio)</a>
@@ -619,138 +689,159 @@
   <script>
     const I18N = {
       zh: {
-        heroBadge: "60 秒商業短片急單代製",
-        readyPill: "流程已實測驗證 · 當日可交付",
-        heroTitle: "把商品照片與賣點，4 小時內變成可直接上架蝦皮與 Reels 的 60 秒高轉換短片",
-        heroLead: "專為電商賣家、茶飲餐飲品牌、以及海外產品團隊打造。內建自然配音、字級對齊單行字幕、動態運鏡、品牌浮水印與五平台去 AI 腔文案包。",
-        ctaPrimary: "立即產生急單需求單",
-        ctaSecondary: "查看實測樣片數據",
-        fiverrGig2: "Fiverr 託管：爆款結構短影音（US$35 起）",
-        fiverrGig1: "Fiverr 託管：LINE AI 自動回覆（US$120 起）",
-        apifyStoreLink: "Apify Store：5 支網站與電商健檢工具（cce_studio）↗",
-        gumroadKitLink: "Gumroad：自架網站情報＋n8n 自動化工具包（US$19 買斷）↗",
-        specCardTitle: "實測成片技術規格",
-        specRes: "9:16 豎屏 H.264 · 30fps",
-        specShopee: "符合蝦皮 <60s / ≤30MB 規範",
-        specSub: "字級對齊 · 全單行 ≤11 字",
-        specCopy: "IG / Threads / FB / YT / TikTok",
-        pricingTitle: "透明方案與急單交付（24 小時內可交件）",
+        heroBadge: "59 秒商業短影音代製",
+        readyPill: "商業短影音代製 · 支援繁中與英文",
+        heroTitle: "把商品照片與賣點，變成可直接上架蝦皮與 Reels 的 59 秒商業短片",
+        heroLead: "專為沒時間剪片的電商賣家、餐飲品牌與海外產品團隊設計。提供商品照片或賣點，我們一次交付自然口語配音、清晰字幕、封面圖與五平台發佈文案。",
+        ctaPrimary: "免費填寫需求單估價",
+        ctaSecondary: "看更多成品案例",
+        fiverrGig2: "Fiverr 第三方擔保下單：短影音代製（US$35 起）",
+        fiverrGig1: "Fiverr 第三方擔保下單：LINE AI 自動回覆（US$120 起）",
+        kivonelaLink: "想自己動手做短片？前往 KIVONELA 奇沃拉 3 步自助平台 ↗",
+        gumroadKitLink: "開發者專區：自架網站情報＋n8n 自動化工具包（US$19）↗",
+        specCardTitle: "實際成品預覽（靜音自動播放，點擊開啟聲音）",
+        heroClipBadge: "9:16 實拍成品",
+        specShopee: "可直接上架蝦皮、Reels 與 Shorts",
+        specCopy: "IG / Threads / FB / YT / TikTok 一次附齊",
+        twTrackTag: "台灣品牌・蝦皮賣家",
+        twTrackTitle: "繁體中文自然配音 × 蝦皮 59 秒直式帶貨片",
+        twTrackDesc: "適合茶飲、餐飲、美妝與電商賣家。只要給商品照片或實拍短片，幫你整理好賣點腳本、台灣口音配音與五平台發佈貼文。",
+        twTrackCta: "套用台灣電商範例填單 →",
+        intlTrackTag: "海外品牌・SaaS 團隊",
+        intlTrackTitle: "English Product Explainer × Fiverr Escrow",
+        intlTrackDesc: "Send 6 product screenshots or screen captures and get a crisp 9:16 English video for LinkedIn, Reels, and YouTube Shorts with Fiverr buyer protection.",
+        intlTrackCta: "Order via Fiverr Escrow ↗",
+        pricingTitle: "透明方案與交付範圍",
         p1Tag: "客戶自備圖／實拍片",
         p1Name: "極速後製剪輯版",
         p1Local: "/ 支（約 NT$800）",
-        p1f1: "吃客戶 6–12 張實拍照或短片段",
-        p1f2: "自然配音＋字幕對齊＋品牌浮水印",
-        p1f3: "蝦皮 59s 合規壓製 + 五平台文案包",
-        p1f4: "2 小時內交付初版成片",
+        p1f1: "使用你提供的 6–12 張實拍照或短片段",
+        p1f2: "自然配音＋對齊字幕＋品牌浮水印",
+        p1f3: "蝦皮 59 秒專用成片＋五平台文案",
+        p1f4: "快速交付初版成片",
         p2Tag: "最推薦 · 全流程代製",
-        p2Name: "全自動 AI 電影寫實短片",
+        p2Name: "全流程 AI 商業短片",
         p2Local: "/ 支（約 NT$1,450）",
-        p2f1: "8–11 鏡專屬視覺生成（一鏡一圖防重複）",
-        p2f2: "Hook→痛點→轉折分鏡腳本＋台灣自然配音",
-        p2f3: "通過 4 道品管閘門（80+ 分門檻）",
-        p2f4: "4 小時內交付 MP4 + post_pack.md",
-        p3Tag: "測試爆款矩陣",
+        p2f1: "8–11 鏡專屬視覺畫面製作",
+        p2f2: "完整分鏡腳本＋台灣自然口語配音",
+        p2f3: "交付前人工核對畫面、配音與字幕節奏",
+        p2f4: "交付 9:16 成品影片＋封面圖＋五平台文案",
+        p3Tag: "多角度測試組合",
         p3Name: "3 支上線測試包",
         p3Local: "/ 3 支（約 NT$3,200）",
-        p3f1: "3 個不同 Hook 切角 AB 測試短片",
-        p3f2: "每支皆附 59s 蝦皮版與五平台文案",
-        p3f3: "可混搭實拍素材與 AI 補鏡",
+        p3f1: "3 個不同開場切角測試短片",
+        p3f2: "每支皆附 59 秒蝦皮版與五平台文案",
+        p3f3: "可混搭實拍素材與補充畫面",
         p3f4: "24 小時內全數交付完畢",
         chooseBtn: "選此方案填寫需求",
-        caseSectionTitle: "雙產業實戰案例展示（台灣電商茶飲 × 歐美 B2B SaaS）",
-        tabTea: "案例 1：茶序所｜台灣茶飲 (pkg_37 實測)",
-        tabSaas: "案例 2：FlowPulse AI｜歐美 B2B SaaS 藍圖",
-        caseTitle: "實戰品管案例：茶序所｜涎露茶行（pkg_37）",
-        gatePass: "品質閘門：4/4 全數通過（v2.0）",
-        caseName: "主題：同一棵茶樹變出三種茶！60 秒精華版",
-        caseDesc: "以三峽「青心柑種」一茶三工藝為核心，針對專業破音字（「柑」gān、「著涎」zhuó xián、「揉捻」róu niǎn）進行發音鎖定，並自動通過人物／鏡頭／音訊字幕／尾韻緩衝 4 項品管檢核。",
-        c1: "11 個獨立分鏡（零重複回鍋畫面），xfade 0.15s 順暢轉場",
-        c2: "31 句單行字幕、單句最長 11 字、口播與字幕 100% 一致",
-        c3: "蝦皮合規版本（short_shopee_59s.mp4）：58.93 秒 / 24.45 MB",
-        previewTitle: "12 秒 9:16 實機預覽切片（含台灣男聲配音）",
-        applyTeaBtn: "帶入此台灣電商茶飲範例至需求單",
-        saasBadge: "零 AI 生圖成本 · 自備截圖模式 (US$25)",
+        caseSectionTitle: "雙產業成品範例展示（台灣電商茶飲 × 歐美 B2B 軟體）",
+        tabTea: "範例 1：茶序所｜台灣茶飲實拍成片",
+        tabSaas: "範例 2：FlowPulse AI｜海外軟體英文腳本",
+        gatePass: "台灣茶飲品牌實際成品",
+        caseName: "主題：同一棵茶樹變出三種茶！59 秒精華版",
+        caseDesc: "以三峽「青心柑種」一茶三工藝為主題，針對茶葉專有名詞校正台灣自然口音讀法，畫面節奏明快、字幕大而好讀，適合直接放上蝦皮商品頁與社群短影音。",
+        c1: "11 個獨立故事鏡頭，轉場自然不重複",
+        c2: "全單行清晰大字字幕，手機直看一眼讀懂",
+        c3: "壓縮於 59 秒內、檔案小於 25MB，可直接上架蝦皮與 Reels",
+        previewTitle: "12 秒直式成片節錄（含台灣男聲配音）",
+        applyTeaBtn: "套用此茶飲範例填寫需求單",
+        saasBadge: "自備截圖即可製作 · US$25 起",
         saasName: "FlowPulse AI：別讓 4 小時才回覆的收件匣吃掉你的潛在客戶",
-        saasDesc: "針對歐美 B2B SaaS 與 Indie Hacker 設計的 56 秒英文產品短片藍圖。直接吃客戶 6 張產品截圖或螢幕錄影，2 小時內產出 LinkedIn / Reels / YT Shorts 豎屏廣告。",
-        s1: "6 鏡標準 Hook→Pain→Turn→Proof→CTA 結構（對應 saas_demo_storyboard.json）",
-        s2: "English (US Neutral) 自然配音 + 字級對齊英文大字字幕",
-        s3: "適用客戶：SaaS / Chrome 外掛 / Shopify App / 開發者工具",
+        saasDesc: "針對歐美軟體與數位工具設計的 56 秒英文產品介紹片。直接使用你的 6 張產品畫面截圖或螢幕錄影，無須另外拍片，快速產出 LinkedIn / Reels / YouTube Shorts 直式影片。",
+        s1: "6 鏡完整故事結構：開場吸睛 → 痛點 → 解法 → 證明 → 行動呼籲",
+        s2: "美式自然英文配音＋高對比大字字幕",
+        s3: "適合 SaaS 軟體、瀏覽器外掛、Shopify App 與數位工具團隊",
         applySaasBtn: "帶入此英文 SaaS 範例至需求單",
         saasStoryboardTitle: "6 鏡英文 SaaS 分鏡腳本節錄（56s）",
-        deliverableTitle: "每單標準交付物清單",
-        formTitle: "急單需求單產生器（一鍵複製傳送）",
+        deliverableTitle: "每單標準交付內容",
+        formTitle: "需求單產生器（一鍵複製或寄信）",
         lblPlan: "選擇方案",
         lblPlatform: "主要投放平台",
         lblBrand: "品牌 / 商品名稱",
         lblVoice: "配音語言",
         lblHook: "核心賣點 / 希望觀眾記住的一句話",
-        briefPreviewLbl: "產生的下單摘要（可直接寄信或複製傳給窗口）",
-        emailBtn: "一鍵寄信下單（cici38010@gmail.com）",
+        briefPreviewLbl: "產生的需求摘要（可直接寄信或複製傳送）",
+        emailBtn: "一鍵寄信洽詢（cici38010@gmail.com）",
         copyBtn: "複製需求單",
         copiedBtn: "已複製到剪貼簿 ✓",
-        footerNote: "聯絡與急單下單窗口：cici38010@gmail.com ｜ 支援 Crypto（USDC）／PayPal／銀行轉帳，確認需求與收款後即刻啟動製作。頁面所有規格與數據皆為真實產線實測結果。"
+        faqTitle: "常見問題（FAQ）",
+        faq1Q: "我需要準備什麼素材才能開始？",
+        faq1A: "只要提供 6–12 張清晰商品照片（或手機實拍短片）加上 2–3 個最想強調的賣點即可。如果手邊照片不夠，也可以選擇全流程方案由我們補足視覺畫面。",
+        faq2Q: "下單與製作流程是什麼？",
+        faq2A: "1) 在上方填寫需求單並寄信或透過 Fiverr 下單 → 2) 確認素材、報價與收款方式 → 3) 開始製作並交付直式成片、封面圖與五平台文案。",
+        faq3Q: "支援哪些語言與平台尺寸？",
+        faq3A: "支援繁體中文（台灣口音）與美式自然英文配音；成片為 1080×1920 直式滿版，並可壓在 59 秒內方便直接上架蝦皮、IG Reels、TikTok 與 YouTube Shorts。",
+        faq4Q: "如果我想自己動手生成短影音呢？",
+        faq4A: "歡迎直接使用我們的自助工具「KIVONELA 奇沃拉」（頁面底部有連結），3 步就能自己輸入主題、挑風格並產出短片與貼文。",
+        footerNote: "聯絡與下單信箱：cici38010@gmail.com ｜ 亦支援 Fiverr 第三方平台擔保交易；確認需求與收款細節後啟動製作。"
       },
       en: {
-        heroBadge: "60s Commercial Video Express",
-        readyPill: "Verified Pipeline · Same-Day Delivery",
-        heroTitle: "Turn Your Product Photos & Hook into a Ready-to-Publish 60s Vertical Ad in 4 Hours",
-        heroLead: "Built for e-commerce sellers, F&B brands, and indie SaaS founders. Includes natural AI voiceover, word-aligned single-line captions, motion camera pans, watermark, and a 5-platform copy pack.",
+        heroBadge: "59s Commercial Short-Video Studio",
+        readyPill: "Done-For-You Short Video · EN & ZH",
+        heroTitle: "Turn Your Product Photos Into Ready-to-Post 59s Short Videos",
+        heroLead: "Built for busy e-commerce sellers, food & beverage brands, and indie SaaS founders. Send your product photos and key hook, and get natural voiceover, clean captions, a cover image, and 5-platform copy.",
         ctaPrimary: "Build Your Order Brief",
-        ctaSecondary: "See Verified Output Specs",
+        ctaSecondary: "See Sample Videos",
         fiverrGig2: "Fiverr Escrow: 60s Short Video ($35+)",
         fiverrGig1: "Fiverr Escrow: LINE AI Auto-Reply ($120+)",
-        apifyStoreLink: "Apify Store: 5 Web Intel Actors (cce_studio) ↗",
-        gumroadKitLink: "Gumroad: Self-Hosted Web Intel + n8n Kit ($19) ↗",
-        specCardTitle: "Verified Production Specs",
-        specRes: "9:16 Vertical H.264 · 30fps",
-        specShopee: "Meets <60s / ≤30MB Marketplace Cap",
-        specSub: "Word-Aligned · Single-Line Captions",
-        specCopy: "IG / Threads / FB / YT / TikTok",
-        pricingTitle: "Transparent Sprint Pricing (24h Turnaround)",
+        kivonelaLink: "Prefer DIY? Try KIVONELA 3-Step Self-Serve Video Platform ↗",
+        gumroadKitLink: "For Builders: Self-Hosted Web Intel + n8n Kit ($19) ↗",
+        specCardTitle: "Live Sample Preview (Muted Autoplay — Click for Sound)",
+        heroClipBadge: "9:16 Sample Cut",
+        specShopee: "Under 59s — Ready for Shopee, Reels & Shorts",
+        specCopy: "IG / Threads / FB / YT / TikTok Copy Included",
+        twTrackTag: "Taiwan E-Commerce & Brands",
+        twTrackTitle: "Traditional Chinese Voiceover × 59s Shopee & Reels Cut",
+        twTrackDesc: "Tailored for local brands and marketplace sellers. Send product photos or short clips and get natural Taiwan Mandarin narration plus 5-platform copy.",
+        twTrackCta: "Load E-Commerce Preset →",
+        intlTrackTag: "Global SaaS & Indie Makers",
+        intlTrackTitle: "English Product Explainer × Fiverr Escrow",
+        intlTrackDesc: "Send 6 product screenshots or screen captures and get a crisp 9:16 English video for LinkedIn, Reels, and YouTube Shorts with Fiverr buyer protection.",
+        intlTrackCta: "Order via Fiverr Escrow ↗",
+        pricingTitle: "Simple Packages & Deliverables",
         p1Tag: "Client Photos / Clips",
         p1Name: "Rapid Asset Cut",
         p1Local: "/ video (~NT$800)",
         p1f1: "Uses your 6–12 product photos or raw clips",
-        p1f2: "Natural voiceover + synced captions + watermark",
-        p1f3: "≤59s compliant MP4 + 5-platform copy pack",
-        p1f4: "First cut delivered within 2 hours",
-        p2Tag: "Best Value · End-to-End",
-        p2Name: "Full AI Cinematic Short",
+        p1f2: "Natural voiceover + aligned captions + watermark",
+        p1f3: "≤59s vertical MP4 + 5-platform copy pack",
+        p1f4: "Fast turnaround first cut",
+        p2Tag: "Most Popular · End-to-End",
+        p2Name: "Full AI Commercial Short",
         p2Local: "/ video (~NT$1,450)",
-        p2f1: "8–11 unique bespoke scenes (zero frame reuse)",
-        p2f2: "Hook-to-CTA storyboard + natural voiceover",
-        p2f3: "Passes 4-stage Quality Gate (80+ threshold)",
-        p2f4: "MP4 + post_pack.md delivered in 4 hours",
-        p3Tag: "AB Hook Testing",
+        p2f1: "8–11 custom visual scenes",
+        p2f2: "Full storyboard script + natural voiceover",
+        p2f3: "Manual review of pacing, audio & captions before delivery",
+        p2f4: "Delivered with 9:16 MP4, cover image & 5-platform copy",
+        p3Tag: "Multi-Angle Testing",
         p3Name: "3-Video Launch Bundle",
         p3Local: "/ 3 videos (~NT$3,200)",
-        p3f1: "3 distinct hook angles for fast ad testing",
+        p3f1: "3 distinct hook angles for testing",
         p3f2: "Each includes ≤59s cut + 5-platform copy",
-        p3f3: "Mix real product photos and AI scenes",
+        p3f3: "Mix real product photos and custom scenes",
         p3f4: "All 3 videos delivered within 24 hours",
         chooseBtn: "Select Plan",
-        caseSectionTitle: "Dual Industry Case Studies (Taiwan E-Commerce × US B2B SaaS)",
-        tabTea: "Case 1: Tea Sequence Lab (pkg_37 Verified)",
-        tabSaas: "Case 2: FlowPulse AI (B2B SaaS Blueprint)",
-        caseTitle: "Verified Case Study: Tea Sequence Lab (pkg_37)",
-        gatePass: "Quality Gate: 4/4 Passed (v2.0)",
-        caseName: "Topic: One Tea Cultivar, Three Craft Processes (60s Cut)",
-        caseDesc: "Built for a Taiwan specialty tea brand with strict pronunciation locking and automated 4-stage quality verification covering scene uniqueness, subtitle alignment, and clean ending tail buffer.",
-        c1: "11 unique storyboard scenes (zero duplicates) with 0.15s xfade transitions",
-        c2: "31 single-line captions (max 11 chars), 100% script-to-subtitle match",
-        c3: "Marketplace-ready cut (short_shopee_59s.mp4): 58.93s / 24.45 MB",
-        previewTitle: "12s 9:16 Live Preview Clip (with Natural Voiceover)",
+        caseSectionTitle: "Sample Showcases (Taiwan Tea Brand × US B2B SaaS)",
+        tabTea: "Sample 1: Tea Brand 59s Cut",
+        tabSaas: "Sample 2: FlowPulse AI (English SaaS)",
+        gatePass: "Real Commercial Tea Brand Sample",
+        caseName: "Topic: One Tea Cultivar, Three Craft Processes (59s Cut)",
+        caseDesc: "Produced for a Taiwan specialty tea brand with natural Mandarin pronunciation, crisp mobile-friendly captions, and pacing ready for marketplace product pages and social feeds.",
+        c1: "11 distinct story scenes with smooth pacing",
+        c2: "Clean single-line captions built for mobile viewing",
+        c3: "Under 59 seconds and under 25MB — ready for Shopee & Reels",
+        previewTitle: "12s 9:16 Sample Clip (with Natural Voiceover)",
         applyTeaBtn: "Load This Tea Brand Preset into Brief",
-        saasBadge: "Zero-AI-Image Cost · Local Assets Mode (US$25)",
+        saasBadge: "Uses Your Screenshots · From US$25",
         saasName: "FlowPulse AI: Stop Losing Leads to 4-Hour Inbox Delays",
-        saasDesc: "A 56-second English vertical ad blueprint built for B2B SaaS founders and Indie Hackers. Uses 6 product screenshots or screen captures with zero AI image generation cost.",
-        s1: "6-scene Hook→Pain→Turn→Proof→CTA script (backed by saas_demo_storyboard.json)",
-        s2: "English (US Neutral) voiceover + word-aligned high-contrast captions",
+        saasDesc: "A 56-second English vertical explainer built for B2B SaaS founders and Indie Hackers using 6 product screenshots or screen captures.",
+        s1: "6-scene structure: Hook → Pain → Solution → Proof → CTA",
+        s2: "English (US Neutral) voiceover + high-contrast captions",
         s3: "Ideal for SaaS, Chrome extensions, Shopify apps, and dev tools",
         applySaasBtn: "Load This SaaS Preset into Brief",
         saasStoryboardTitle: "6-Scene English SaaS Storyboard Excerpt (56s)",
         deliverableTitle: "Standard Deliverables Per Order",
-        formTitle: "Instant Order Brief Builder",
+        formTitle: "Order Brief Builder",
         lblPlan: "Package",
         lblPlatform: "Primary Platforms",
         lblBrand: "Brand / Product Name",
@@ -760,7 +851,16 @@
         emailBtn: "Email Order Brief (cici38010@gmail.com)",
         copyBtn: "Copy Brief",
         copiedBtn: "Copied ✓",
-        footerNote: "Direct Order & Inquiries: cici38010@gmail.com | Accepts USDC (Crypto), PayPal & Bank Transfer. Production starts upon brief & payment confirmation. All specs shown are verified from real pipeline outputs."
+        faqTitle: "Frequently Asked Questions",
+        faq1Q: "What assets do I need to provide?",
+        faq1A: "Just 6–12 clear product photos (or short phone clips) plus 2–3 key selling points. If you are short on footage, our full package fills in custom visual scenes.",
+        faq2Q: "How does the ordering process work?",
+        faq2A: "1) Fill out the brief above and email us or order via Fiverr → 2) Confirm assets, pricing, and payment → 3) We produce and deliver your vertical video, cover image, and 5-platform copy.",
+        faq3Q: "Which languages and aspect ratios are supported?",
+        faq3A: "Traditional Chinese (Taiwan Mandarin) and US English voiceovers in 1080×1920 vertical format, under 59 seconds for Shopee, IG Reels, TikTok, and YouTube Shorts.",
+        faq4Q: "What if I want to create short videos myself?",
+        faq4A: "Try our self-serve platform KIVONELA (linked in the footer) to generate scripts, scenes, voiceover, and captions in 3 steps.",
+        footerNote: "Contact & Orders: cici38010@gmail.com | Fiverr Escrow also available. Production starts after confirming brief and payment details."
       }
     };
 
